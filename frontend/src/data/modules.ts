@@ -218,6 +218,18 @@ export const MODULES: ModuleMeta[] = [
     actionTargets: {"确认记录": "已确认", "提交确认": "待确认", "撤回记录": "已撤回"},
     metrics: ["数据交付总数", "待确认数据交付", "已确认数据交付"],
   },
+  {
+    key: "handover",
+    name: "成果交接",
+    entity: "水准成果交付",
+    desc: "按接收单位交接水准成果：班组认领实收、核查回执、申请转交，经办权限仅限归属本班的水准成果。",
+    fields: ["测段编号", "交付内容", "交付范围", "接收单位", "实际接收单位", "质检单号", "交付日期", "签收日期", "经办人", "附注"],
+    statuses: ["待签收", "已签收", "已移交", "已转交"],
+    actions: ["签收实收", "结束交付", "申请转交"],
+    hold: null,
+    actionTargets: {"签收实收": "已签收", "结束交付": "已移交", "申请转交": "已转交"},
+    metrics: ["待签收交付", "实收回执", "已移交测段"],
+  },
 ]
 
 export const MODULE_BY_KEY: Map<string, ModuleMeta> = new Map(

@@ -57,3 +57,28 @@ export function resetRows(key: string): EntryRow[] {
 export function storageKey(): string {
   return STORAGE_KEY
 }
+
+// 多标签页共用一份台账：动作落盘前先同步别的标签页写入的内容，避免实收被覆盖或重复登记。
+export function syncRows(): void {
+  if (typeof window === 'undefined' || !window.localStorage) {
+    return
+  }
+  const raw = window.localStorage.getItem(STORAGE_KEY)
+  if (!raw) {
+    return
+  }
+  try {
+    const parsed = JSON.parse(raw) as Record<string, EntryRow[]>
+    cache = { ...clone(SEED_ROWS), ...parsed }
+  } catch {
+    // 解析失败时保留内存里的数据
+  }
+}
+
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+  window.addEventListener('storage', (event) => {
+    if (event.key === STORAGE_KEY) {
+      syncRows()
+    }
+  })
+}

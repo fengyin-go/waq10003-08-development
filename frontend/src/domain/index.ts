@@ -16,6 +16,7 @@ import * as projection from './projection'
 import * as sketchbook from './sketchbook'
 import * as qacheck from './qacheck'
 import * as datapack from './datapack'
+import * as handover from './handover'
 
 const DOMAINS = {
   cpoint,
@@ -36,6 +37,7 @@ const DOMAINS = {
   sketchbook,
   qacheck,
   datapack,
+  handover,
 }
 
 export function domainFor(key: string) {
